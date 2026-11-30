@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffffc">
+  <title>BEATPAD — Electronic Loop Station</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="BEATPAD home"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>BEATPAD</span></a>
+      <span class="tagline">ELECTRONIC LOOP STATION</span>
+      <div class="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">READY</span></div>
+    </header>
+
+    <main>
+      <section class="workspace" aria-label="Music launchpad">
+        <div class="launchpad-panel">
+          <div class="section-heading"><div><p class="eyebrow">MAKE SOME NOISE</p><h1>Launchpad<span class="heading-period">.</span></h1><p class="muted">Tap the pads to activate loops</p></div><div class="loop-count"><span class="count-number" id="activeCount">00</span><span class="count-label">ACTIVE LOOPS</span></div></div>
+          <div class="pad-grid" id="padGrid" aria-label="16 instrument pads"></div>
+          <div class="grid-caption"><span><span class="tiny-dot"></span> 16 instruments</span><span>Patterns repeat every 16 steps</span></div>
+        </div>
+
+        <aside class="studio-panel" aria-label="Studio controls">
+          <div class="studio-title"><div><p class="eyebrow">YOUR MIX</p><h2>Studio controls</h2></div><span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+          <div class="control-card">
+            <label class="control-label" for="tempo"><span><span class="control-icon">◷</span> Tempo</span><span class="value"><b id="bpmValue">120</b> <small>BPM</small></span></label>
+            <input id="tempo" type="range" min="70" max="160" value="120" aria-label="Tempo in beats per minute">
+            <div class="range-ends"><span>70 BPM</span><span>160 BPM</span></div>
+          </div>
+          <div class="control-card">
+            <label class="control-label" for="volume"><span><span class="control-icon">◖</span> Master volume</span><span class="value"><b id="volumeValue">70</b><small>%</small></span></label>
+            <input id="volume" type="range" min="0" max="100" value="70" aria-label="Master volume">
+            <div class="range-ends"><span>0%</span><span>100%</span></div>
+          </div>
+          <div class="transport-label"><span>TRANSPORT</span><span class="transport-line"></span></div>
+          <div class="transport">
+            <button id="playButton" class="play-button" type="button"><span class="play-icon" aria-hidden="true">▶</span> PLAY</button>
+            <button id="stopButton" class="stop-button" type="button"><span class="stop-icon" aria-hidden="true"></span> STOP</button>
+          </div>
+          <button id="clearButton" class="clear-button" type="button"><span aria-hidden="true">↻</span> CLEAR ALL PADS</button>
+          <div class="hint-card"><span class="hint-sparkle" aria-hidden="true">✳</span><p><b>Little tip</b><br>Layer a few loops, then press play. Change tempo any time to find your groove.</p></div>
+        </aside>
+      </section>
+      <p class="audio-message" id="audioMessage" role="status" aria-live="polite"></p>
+    </main>
+    <footer><span>BEATPAD</span><span>Made with <b class="heart">♥</b> and Web Audio API</span><span class="footer-note">A little rhythm goes a long way.</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
